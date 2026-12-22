@@ -1,0 +1,7 @@
+docs:
+  - path: docs/PRD.md
+    type: PRD
+    precedence: 0
+  - path: docs/ARCHITECTURE.md
+    type: SPEC
+    precedence: 1

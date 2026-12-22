@@ -1,0 +1,38 @@
+{
+  "contract": "1.0.0",
+  "flavor": "core",
+  "milestone": "v1.0",
+  "phases": [
+    {
+      "number": "1",
+      "name": "Auth, Navigation & Account Administration",
+      "status": "pending"
+    },
+    {
+      "number": "2",
+      "name": "Host Agents, Constrained Deploy & Container Lifecycle",
+      "status": "pending"
+    },
+    {
+      "number": "3",
+      "name": "Monitoring, Live Logs, Quotas & User Isolation",
+      "status": "pending"
+    },
+    {
+      "number": "4",
+      "name": "Cap Enforcement, Alerts & Offline Continuity",
+      "status": "pending"
+    },
+    {
+      "number": "5",
+      "name": "Server Shutdown/Recovery & End-to-End UI Completeness",
+      "status": "pending"
+    }
+  ],
+  "next": {
+    "command": "/gsd-progress --next",
+    "label": "Advance to the next step",
+    "reason": "Phase 1 of 5 · executing"
+  },
+  "updated_at": "2026-12-22T21:33:13.021Z"
+}

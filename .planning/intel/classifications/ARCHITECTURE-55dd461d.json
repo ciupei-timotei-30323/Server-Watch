@@ -1,0 +1,29 @@
+{
+  "source_path": "/home/timo/Documents/Server-Watch/docs/ARCHITECTURE.md",
+  "type": "SPEC",
+  "confidence": "medium",
+  "manifest_override": true,
+  "title": "ARCHITECTURE: Home Server Container Management Dashboard",
+  "summary": "Technical architecture defining the stack, database schema, container states, admission rules, SignalR agent protocol, REST API, security, deployment, and build order for R1–R18.",
+  "scope": [
+    "ASP.NET Core backend",
+    "React/Vite frontend",
+    "Neon PostgreSQL",
+    "Agent worker service",
+    "Docker",
+    "SignalR agent protocol",
+    "REST API",
+    "data model",
+    "AdmissionService",
+    "R1–R18",
+    "Azure Container Apps",
+    "Brevo",
+    "cloudflared"
+  ],
+  "cross_refs": [
+    "PRD.md"
+  ],
+  "locked": false,
+  "precedence": 1,
+  "notes": "Manifest override from .planning/ingest-manifest.yaml: SPEC at precedence 1 (lower priority than PRD at precedence 0). User decision on R18 tunnel ambiguity: deferred until R1-R17 are complete and requested; managed exclusively via Cloudflare API, not ApplyTunnel over SignalR."
+}

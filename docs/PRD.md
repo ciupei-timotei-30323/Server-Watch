@@ -1,6 +1,6 @@
 # PRD: Home Server Container Management Dashboard
 
-* **Status:** Draft (Decisions Locked)
+* **Status:** Draft (refinable by ARCHITECTURE.md)
 * **One-liner:** A cloud-hosted web dashboard for a solo student admin and their invited friends/demo users to deploy, monitor, and manage containerized applications across two Ubuntu home servers with hard per-user compute caps and failure alerts.
 
 ## 1. Problem & Context

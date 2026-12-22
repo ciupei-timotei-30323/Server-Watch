@@ -1,0 +1,27 @@
+{
+  "source_path": "/home/timo/Documents/Server-Watch/docs/PRD.md",
+  "type": "PRD",
+  "confidence": "high",
+  "manifest_override": true,
+  "title": "PRD: Home Server Container Management Dashboard",
+  "summary": "Requirements for a cloud-hosted dashboard managing isolated Docker containers across two Ubuntu home servers with per-user compute caps, deterministic placement, lifecycle controls, logs, and failure alerts.",
+  "scope": [
+    "container management dashboard",
+    "authentication and Admin seeding",
+    "user accounts and compute caps",
+    "Ubuntu home servers",
+    "Docker containers",
+    "auto-scheduling",
+    "live and buffered logs",
+    "email alerts",
+    "offline continuity",
+    "Azure Container Apps",
+    "PostgreSQL",
+    "Brevo",
+    "Cloudflare Tunnel"
+  ],
+  "cross_refs": [],
+  "locked": false,
+  "precedence": 0,
+  "notes": "Manifest override from .planning/ingest-manifest.yaml: PRD takes precedence 0 (source of truth per AGENTS.md). Header states 'Decisions Locked'; treated as highest-precedence non-locked source over SPEC so refinements resolve cleanly to PRD without false blockers."
+}
