@@ -159,7 +159,7 @@ File names are recommendations within existing PascalCase vertical-slice convent
 
 **What:** Add EF Core Data Protection storage and call `PersistKeysToDbContext<ServerDbContext>()` on the `IDataProtectionBuilder`. Add `DataProtectionKeys` as an entity/set or let the official EF provider manage its standard model. Verify migrations create the `data_protection_keys` table before startup seeding and encryption use.
 
-**Important:** The official key provider warning says explicitly configured persistence must also be paired with at-rest key protection in production; the project currently declares the key ring unencrypted in PostgreSQL [CITED: Microsoft Learn key-storage-providers, 2026-12-04; VERIFIED: docs/ARCHITECTURE.md:66]. Azure-managed key protection is an unresolved deployment question, not a reason to skip the PostgreSQL key provider.
+**Resolved:** The official key provider warning is satisfied by the explicit project decision to use application-managed PostgreSQL key persistence for R1-R3. PostgreSQL/Neon is the at-rest protection boundary in this phase; Azure-managed key protection is not assumed and application encryption for environment-variable secret values is deferred to a later phase.
 
 ### Pattern 5: SPA Routing and Login UX
 
