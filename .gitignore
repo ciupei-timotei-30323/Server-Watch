@@ -1,9 +1,22 @@
+# .NET
+**/bin/
+**/obj/
+.vs/
+TestResults/
+*.user
+*.suo
+
+# Node and Vite
 node_modules/
 **/node_modules/
-dist/
-**/dist/
-coverage/
+*.tsbuildinfo
+src/web/dist/
+src/Server/wwwroot/
+
+# Local configuration and build output
 .env
 .env.*
 !.env.example
+coverage/
+npm-debug.log*
 .DS_Store

@@ -1,10 +1,11 @@
 .git
 .github
+**/bin
+**/obj
 node_modules
 **/node_modules
-dist
-**/dist
-coverage
+src/web/dist
+src/Server/wwwroot
 .env
 .env.*
 !.env.example

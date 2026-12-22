@@ -1,43 +1,40 @@
 # Server Watch
 
-Bootstrap for the home-server container dashboard. The PRD is [docs/PRD.md](docs/PRD.md); architecture and framework choices remain open.
+## Layout
 
-## Local setup
+- `ServerWatch.slnx` — root .NET solution.
+- `src/Server` — ASP.NET Core web project.
+- `src/Agent` — .NET Worker Service.
+- `src/Contracts` — shared class library.
+- `src/web` — React, Vite, TypeScript, and shadcn/ui.
+- `tests/Server.Tests` — xUnit tests.
+- `deploy` — server image and agent deployment placeholders.
 
-Use Node.js 26 (the current LTS major) and npm:
+## Local commands
+
+Build the static frontend and verify the .NET projects:
 
 ```sh
-nvm use
-npm install
-npm run format:check
-npm run lint
-npm run typecheck
+cd src/web
+npm ci
 npm run build
-npm test
+
+cd ../..
+dotnet restore
+dotnet build
+dotnet test
 ```
 
-Copy `.env.example` to `.env` when local configuration is needed. Its entries are intentionally empty; this skeleton does not consume secrets or connect to external services.
+Run the server:
 
-## Workspace layout
+```sh
+dotnet run --project src/Server
+```
 
-- `shared/` — shared version and PRD requirement-ID type (`@dashboard/shared`).
-- `backend/` — built-in HTTP health endpoint and container image.
-- `agent/` — structured startup skeleton and container image.
-- `.github/workflows/ci.yml` — formatting, lint, TypeScript, tests, and amd64 Docker build checks.
-- `.github/workflows/cd.yml` — publishes backend and agent images to GHCR; Azure deployment is gated and disabled until configured.
+Run the agent in a separate terminal:
 
-## Enabling Azure deploys later
+```sh
+dotnet run --project src/Agent
+```
 
-Create a GitHub Environment named `production`. Add these Environment **variables**:
-
-- `ENABLE_AZURE_DEPLOY` — set to the exact string `true` to enable deployment.
-- `AZURE_CONTAINER_APP_NAME` — existing Container App name.
-- `AZURE_RESOURCE_GROUP` — resource group containing that app.
-
-Add these Environment **secrets** for Azure OIDC:
-
-- `AZURE_CLIENT_ID`
-- `AZURE_TENANT_ID`
-- `AZURE_SUBSCRIPTION_ID`
-
-Configure an Azure federated identity credential for this repository's `production` environment and grant it permission to update the Container App. Ensure the Container App can pull `ghcr.io` images (make the GHCR packages public or configure its registry credentials). Keep the app at `minReplicas: 1`, `maxReplicas: 1`, and **Single active revision mode**; store runtime secrets on the Container App itself.
+For frontend development, run `npm run dev` from `src/web`.

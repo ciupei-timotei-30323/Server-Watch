@@ -8,40 +8,42 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+
       - uses: actions/setup-node@v7
         with:
-          node-version-file: .nvmrc
+          node-version: 26
           cache: npm
-      - run: npm ci
-      - run: npm run format:check
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm run build
-      - run: npm test
+          cache-dependency-path: src/web/package-lock.json
 
-  docker-build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
+      - name: Install frontend dependencies
+        run: npm ci
+        working-directory: src/web
+
+      - name: Typecheck frontend
+        run: npx tsc --noEmit
+        working-directory: src/web
+
+      - name: Build frontend
+        run: npm run build
+        working-directory: src/web
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - run: dotnet restore
+      - run: dotnet build --no-restore
+      - run: dotnet test --no-build
+
       - uses: docker/setup-buildx-action@v4
+
       - uses: docker/build-push-action@v7
         with:
           context: .
-          file: backend/Dockerfile
-          platforms: linux/amd64
-          push: false
-      - uses: docker/build-push-action@v7
-        with:
-          context: .
-          file: agent/Dockerfile
-          platforms: linux/amd64
+          file: deploy/Dockerfile
           push: false
