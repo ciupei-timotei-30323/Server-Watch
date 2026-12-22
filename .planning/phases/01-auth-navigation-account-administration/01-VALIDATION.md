@@ -2,8 +2,8 @@
 phase: "1"
 slug: "auth-navigation-account-administration"
 status: ready
-nyquist_compliant: true
-wave_0_complete: true
+nyquist_compliant: false
+wave_0_complete: false
 created: "2026-12-22"
 ---
 
@@ -32,21 +32,24 @@ created: "2026-12-22"
 
 | Task ID | Plan | Wave | Requirement | Threat Ref | Secure Behavior | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|------------|-----------------|-----------|-------------------|-------------|--------|
-| 01-01-01 | 01 | 1 | R1 | T-1-SC | PasswordHasher verification and generic 401/429 response | integration | `dotnet test tests/Server.Tests/Server.Tests.csproj --no-restore --filter FullyQualifiedName~AuthLoginFlowTests` | ✅ W0 planned | ⬜ pending |
-| 01-01-02 | 01 | 1 | R1 | T-1-SC | Test fixture and Data Protection keys persist in Postgres | integration | `dotnet test tests/Server.Tests/Server.Tests.csproj --no-restore --filter FullyQualifiedName~ServerWebApplicationFactory` | ✅ W0 planned | ⬜ pending |
-| 01-02-02 | 02 | 2 | R1-R2 | — | Login, Settings, and navigation UI behavior are observable | frontend test/build | `npm --prefix src/web test -- --run && npm --prefix src/web run build && npm --prefix src/web run lint` | ✅ W0 planned | ⬜ pending |
-| 01-02-01 | 02 | 2 | R2 | T-1-06 | Settings email persistence and session navigation | integration/frontend | `dotnet test ... --filter FullyQualifiedName~SettingsTests && npm --prefix src/web test -- --run` | ✅ W0 planned | ⬜ pending |
-| 01-03-01 | 03 | 3 | R3 | T-1-09 | Admin account/cap mutations and authorization | integration | `dotnet test tests/Server.Tests/Server.Tests.csproj --no-restore --filter FullyQualifiedName~User` | ✅ W0 planned | ⬜ pending |
+| 01-01-01 | 01 | 1 | R1 | T-01-01, T-01-04, T-01-SC | PostgreSQL-backed login, Admin seed, migration, and durable Data Protection | integration + build | `set -e; dotnet test tests/Server.Tests/Server.Tests.csproj --filter FullyQualifiedName~AuthLoginFlowTests; npm --prefix src/web run build` | No — created by task | UNVALIDATABLE: target suite and fixture absent at HEAD |
+| 01-01-02 | 01 | 1 | R1 | T-01-02, T-01-03 | Generic credential/rate-limit response, session revocation, and antiforgery | integration + build/lint | `set -e; dotnet test tests/Server.Tests/Server.Tests.csproj --filter FullyQualifiedName~AuthSecurityTests; npm --prefix src/web run build; npm --prefix src/web run lint` | No — created by task | UNVALIDATABLE: target test class absent at HEAD |
+| 01-02-01 | 02 | 2 | R1, R2 | T-01-05, T-01-06, T-01-08 | Settings identity/email persistence, antiforgery, and approved browser behavior | integration + frontend test/build | `set -e; dotnet test tests/Server.Tests/Server.Tests.csproj --filter FullyQualifiedName~SettingsTests; npm --prefix src/web test -- --run; npm --prefix src/web run build` | No — created by task | UNVALIDATABLE: test suite/config/script absent at HEAD |
+| 01-02-02 | 02 | 2 | R2 | T-01-07 | Logout invalidates session; responsive navigation returns to Login | integration + build/lint | `set -e; dotnet test tests/Server.Tests/Server.Tests.csproj --filter FullyQualifiedName~AuthNavigationTests; npm --prefix src/web run build; npm --prefix src/web run lint` | No — created by task | UNVALIDATABLE: target test suite absent at HEAD |
+| 01-03-01 | 03 | 3 | R2, R3 | T-01-09, T-01-10 | Admin-only exact cap persistence, validation, and Standard User denial | integration + build | `set -e; dotnet test tests/Server.Tests/Server.Tests.csproj --filter FullyQualifiedName~UserCapTests; npm --prefix src/web run build` | No — created by task | UNVALIDATABLE: target suite/UserStore absent at HEAD |
+| 01-03-02 | 03 | 3 | R3 | T-01-09, T-01-11, T-01-12 | Standard User creation, disable/delete protections, and safe UI states | integration + build/lint | `set -e; dotnet test tests/Server.Tests/Server.Tests.csproj --filter FullyQualifiedName~UserAdministrationTests; npm --prefix src/web run build; npm --prefix src/web run lint` | No — created by task | UNVALIDATABLE: target test suite absent at HEAD |
+| 01-04-01 | 04 | 4 | R1 | T-01-13, T-01-SC | Secret-safe ACA provisioning with fixed single-replica configuration | local syntax/build + deployment | `set -e; bash -n deploy/azure/deploy.sh; set -o pipefail; az bicep build --file deploy/azure/main.bicep --stdout \| python3 -c 'import json,sys; json.load(sys.stdin)'; docker build -f deploy/Dockerfile .; deploy/azure/deploy.sh` | No — created by task | UNVALIDATABLE: deployment sources and declared external setup absent at HEAD |
+| 01-04-02 | 04 | 4 | R1 | T-01-14, T-01-15 | Deployed replica/revision/HTTPS properties and live SPA response | live deployment check | `set -e; bash -n deploy/azure/verify.sh; deploy/azure/verify.sh` | No — created by task | UNVALIDATABLE: verify script and deployed app absent at HEAD |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
 ## Wave 0 Requirements
 
-- [x] Plan 01 adds EF Core/Npgsql/PostgreSQL integration test dependencies and Testcontainers PostgreSQL
-- [x] Plan 01 replaces `tests/Server.Tests/UnitTest1.cs` placeholder with a reusable `ServerWebApplicationFactory`, database fixture, and test data factory
-- [x] Plan 02 adds Vitest/React Testing Library infrastructure and behavior tests for login, navigation, and Settings UI states
-- [x] Plan 03 consumes the frontend test infrastructure for Admin account UI states
-- [x] Plans 01-03 add application seams through `UserStore.cs` and endpoint/testable HTTP handlers
+- [ ] Plan 01 adds EF Core/Npgsql/PostgreSQL integration test dependencies and Testcontainers PostgreSQL
+- [ ] Plan 01 adds a reusable `ServerWebApplicationFactory` with PostgreSQL-backed fixture setup
+- [ ] Plan 02 adds Vitest/React Testing Library infrastructure and behavior tests for login, navigation, and Settings UI states
+- [ ] Plan 03 consumes the frontend test infrastructure for Admin account UI states
+- [ ] Plans 01-03 add application seams through `UserStore.cs` and endpoint/testable HTTP handlers
 
 ## Manual-Only Verifications
 
@@ -58,9 +61,11 @@ created: "2026-12-22"
 
 - [x] All tasks have `<automated>` verify or explicit preconditions
 - [x] Sampling continuity: no 3 consecutive tasks without automated verify
-- [x] Wave 0 covers all test-infrastructure references in plans 01-03
 - [x] No watch-mode flags
-- [x] Feedback latency < 120s
-- [x] `nyquist_compliant: true` set because Plan 01 creates the fixture and frontend test infrastructure and subsequent plans consume it
+- [x] Validation records expose current-HEAD limitations rather than claiming unrun coverage
+- [ ] Wave 0 is complete only after planned test fixtures and frontend test infrastructure exist and their checks run
+- [ ] Set `nyquist_compliant: true` only after executable per-task coverage is confirmed
 
 **Approval:** pending
+
+The eight task commands are specified and rooted against the repository's existing project directories, but target suites, Vitest scripts, and deployment assets are not present at the current planning HEAD. Therefore the validation map records them as unvalidatable at this time; Nyquist and Wave 0 remain false until their implementation tasks create and execute that coverage.
