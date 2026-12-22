@@ -93,6 +93,9 @@ The GSD NuGet legitimacy seam is unavailable because it supports only npm, PyPI,
 | `Microsoft.EntityFrameworkCore.Design` | NuGet | Official Microsoft EF Core package | OK | Approved |
 | `Testcontainers.PostgreSql` | NuGet | Official Testcontainers package | OK | Approved |
 | `Microsoft.AspNetCore.Mvc.Testing` | NuGet | Official Microsoft ASP.NET package | OK | Approved |
+| `vitest` | npm | Official npm package for Vitest | OK | Approved |
+| `@testing-library/react` | npm | Official React Testing Library package | OK | Approved |
+| `jsdom` | npm | Official jsdom package for browser-like test DOM | OK | Approved |
 
 **Packages removed due to SLOP verdict:** none
 **Packages flagged as suspicious SUS:** none
@@ -279,17 +282,16 @@ Use the framework implementation for password work factor and format; no custom 
 | A1 | A scoped `PasswordHasher<UserAccount>` instance may be constructed or injected in the feature slice. | Standard Stack / PasswordHasher | Incorrect registration or usage can complicate implementation, but behavior remains framework-standard |
 | A2 | Startup `IsAdmin` seeding can use `Admin` and `StandardUser` role strings; exact enum names remain implementation discretion. | Startup seed | DB and claims may need coordinated migration/type changes |
 
-## Open Questions
+## Resolved Decisions
 
 1. **Azure at-rest Data Protection key protection**
-   - What we know: PostgreSQL persistence is locked; the database key ring is currently described as unencrypted.
-   - What's unclear: Which Azure key-encryption mechanism will be configured in the deployment.
-   - Recommendation: For Phase 1, persist keys in PostgreSQL; record a follow-up deployment task to add a production key-encryption mechanism, not an ephemeral key provider.
+   - Resolved for R1-R3: application-managed Data Protection keys persist in the application PostgreSQL `data_protection_keys` table through `PersistKeysToDbContext<ServerDbContext>()`.
+   - The database/Neon connection is the at-rest protection boundary for Phase 1. Do not add Azure-only key vault assumptions or deployment requirements to R1-R3.
+   - Application-level encryption for environment-variable secret values is deferred to a later phase. Phase 1 continues to source runtime bootstrap/database values from ACA runtime secret references and does not invent Azure key-encryption behavior.
 
 2. **Cookie lifetime**
-   - What we know: Session scope and secure cookie flags are locked.
-   - What's unclear: Sliding versus absolute expiration.
-   - Recommendation: Use a bounded absolute lifetime with DB stamp checks; the context leaves this to implementation discretion.
+   - Resolved in project context: use a session cookie with no explicit absolute or rolling expiration; the browser ends it on session close.
+   - Immediate invalidation remains authoritative through the database-backed security stamp, disabled/deleted account checks, and logout. Do not add a separate absolute lifetime assumption unless a later decision changes it.
 
 ## Environment Availability
 
